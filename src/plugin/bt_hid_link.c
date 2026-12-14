@@ -76,8 +76,8 @@ static int send_acl_le(uint16_t acl_handle, const uint8_t *l2, uint16_t len) {
     uint8_t pb = 0x0u; /* completo */
     if (len > LE_ACL_PAYLOAD_MAX) pb = 0x2u; /* primeiro fragmento */
     while (sent < len) {
-        const uint16_t chunk = (uint16_t)((len - sent) > LE_ACL_PAYLOAD_MAX
-                                              ? LE_ACL_PAYLOAD_MAX : len - sent);
+        const uint16_t remaining = (uint16_t)(len - sent);
+        const uint16_t chunk = remaining > LE_ACL_PAYLOAD_MAX ? LE_ACL_PAYLOAD_MAX : remaining;
         hci_put_le16(pkt, (uint16_t)((acl_handle & 0x0FFFu) | ((uint16_t)pb << 12)));
         hci_put_le16(pkt + 2, chunk);
         memcpy(pkt + 4, l2 + sent, chunk);
