@@ -18,6 +18,7 @@ add_library(bt360_proto OBJECT
     ../hid/x360_pad_inject.c
     ../l2cap/l2cap.c
     ../ble/ble_smp.c
+    ../ble/ble_smp_sc.c
     ../ble/ble_hogp.c
     bt_hid_link.c
     ppc_detour.c
